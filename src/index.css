@@ -4,10 +4,37 @@
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
   --font-pixel: "Geist Pixel", var(--font-mono);
+
+  --color-ground: #1c1f16;
+  --color-surface: #23271b;
+  --color-ink: #dfe3d2;
+  --color-muted: #9ea68d;
+  --color-line: #3b422f;
+  --color-accent: #6c8f5a;
+  --color-tag: #5d1f1d;
+}
+
+:root[data-theme="noir"] {
+  --color-ground: #111211;
+  --color-surface: #181a18;
+  --color-ink: #e5e7e2;
+  --color-muted: #989e95;
+  --color-line: #2c302b;
+  --color-accent: #4e7c59;
+  --color-tag: #4a1c1a;
 }
 
 @layer base {
   html {
+    font-size: 110%;
+    scroll-behavior: smooth;
+    background-color: var(--color-ground);
+    color: var(--color-ink);
     font-family: var(--font-sans);
   }
+}
+
+.grain-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
 }
