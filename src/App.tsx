@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, Copy } from 'lucide-react'
 import { DOSSIER } from './data/dossier'
 import { Dock } from './components/Dock'
+import { TypewriterHandle } from './components/TypewriterHandle'
 
 export default function App() {
   const [theme, setTheme] = useState<'olive' | 'noir'>('olive')
@@ -53,7 +54,7 @@ export default function App() {
   const lifeParagraphs = DOSSIER.lifeOutside.split('\n\n')
 
   return (
-    <div id="top" className="relative min-h-screen pb-28">
+    <div id="top" className="relative min-h-screen overflow-x-clip pb-28">
       <div
         aria-hidden="true"
         className="grain-overlay pointer-events-none fixed inset-0 z-30 opacity-60"
@@ -63,7 +64,12 @@ export default function App() {
         <section className="grid gap-8 md:grid-cols-[1.15fr_0.85fr] md:items-start">
           <div>
             <h1 className="font-pixel text-4xl tracking-tight sm:text-5xl">
-              {DOSSIER.handle}
+              <TypewriterHandle
+                text={DOSSIER.handle}
+                speedMs={65}
+                startDelayMs={120}
+                cursor
+              />
             </h1>
 
             <div className="mt-7">
@@ -78,6 +84,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
+                aria-live="polite"
                 className="mt-3 inline-flex items-center gap-1.5 rounded border border-line bg-surface px-2.5 py-1 font-mono text-xs text-muted transition hover:text-ink"
               >
                 {copyState === 'copied' ? (
@@ -127,11 +134,11 @@ export default function App() {
             Top projects
           </h2>
 
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
             {DOSSIER.projects.map((project) => (
               <article
                 key={project.id}
-                className="flex flex-col justify-between rounded-2xl border border-line bg-surface p-4"
+                className="group flex transform-gpu flex-col justify-between rounded-2xl border border-line bg-surface p-4 shadow-md transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-1.5 hover:shadow-2xl"
               >
                 <div>
                   <a
@@ -145,7 +152,7 @@ export default function App() {
                       alt={project.imageAlt}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-[16/10] w-full object-cover"
+                      className="aspect-[16/10] w-full transform-gpu object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                     />
                   </a>
                   <h3 className="mt-4 text-base font-medium">{project.title}</h3>
@@ -190,21 +197,20 @@ export default function App() {
             <div>
               <div className="flex items-start justify-center gap-3 pt-2 sm:justify-start">
                 {[DOSSIER.photos.fuji, DOSSIER.photos.nyc].map((shot) => (
-                  <figure
-                    key={shot.label}
-                    className={`w-36 rounded-sm bg-[#e7e6df] p-2 pb-5 text-[#1b1c19] shadow-md ${shot.tilt}`}
-                  >
-                    <img
-                      src={shot.src}
-                      alt={shot.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[4/5] w-full object-cover"
-                    />
-                    <figcaption className="mt-1.5 text-center font-mono text-[11px]">
-                      {shot.label}
-                    </figcaption>
-                  </figure>
+                  <div key={shot.label} className={shot.tilt}>
+                    <figure className="group w-36 transform-gpu rounded-sm bg-[#e7e6df] p-2 pb-5 text-[#1b1c19] shadow-md transition duration-200 ease-out hover:z-10 hover:-translate-y-1 hover:scale-[1.08] hover:shadow-xl">
+                      <img
+                        src={shot.src}
+                        alt={shot.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[4/5] w-full object-cover"
+                      />
+                      <figcaption className="mt-1.5 text-center font-mono text-[11px]">
+                        {shot.label}
+                      </figcaption>
+                    </figure>
+                  </div>
                 ))}
               </div>
 

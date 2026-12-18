@@ -33,7 +33,7 @@ export const DOSSIER = {
       image: '/assets/chip8-screen.png',
       imageAlt: 'CHIP-8 emulator running Pong',
       tags: ['Rust', 'Emulator'],
-      repoUrl: 'https://github.com/SalmonTree1',
+      repoUrl: 'https://github.com/SalmonTree1/Champ-8',
     },
     {
       id: 'kelan',
