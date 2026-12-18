@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: "Geist Pixel", var(--font-mono);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+}
