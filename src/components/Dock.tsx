@@ -24,7 +24,7 @@ interface DockItem {
 
 const BASE_SIZE = 40
 const MAX_SIZE = 56
-const INFLUENCE = 90 // px distance for macOS-style neighbor magnification
+const INFLUENCE = 90
 
 export function Dock({ onToggleTheme }: DockProps) {
   const [mouseX, setMouseX] = useState<number | null>(null)
@@ -90,7 +90,7 @@ export function Dock({ onToggleTheme }: DockProps) {
       aria-label="Primary dock"
       onMouseMove={(e) => setMouseX(e.clientX)}
       onMouseLeave={() => setMouseX(null)}
-      className="fixed bottom-4 left-1/2 z-40 flex h-[56px] -translate-x-1/2 items-end gap-1.5 rounded-full border border-white/5 bg-[#3c4335]/95 px-2.5 pb-2 shadow-lg backdrop-blur-md"
+      className="fixed bottom-4 left-1/2 z-40 flex h-[56px] -translate-x-1/2 items-end gap-1.5 rounded-full border border-white/15 bg-surface/65 px-2.5 pb-2 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md"
     >
       {items.map((item, idx) => {
         if (item === 'divider') {
@@ -98,17 +98,17 @@ export function Dock({ onToggleTheme }: DockProps) {
             <span
               key={`div-${idx}`}
               aria-hidden="true"
-              className="mx-0.5 mb-0.5 h-9 w-[1.5px] shrink-0 bg-[#181b13]/90"
+              className="mx-0.5 mb-0.5 h-9 w-px shrink-0 bg-white/15"
             />
           )
         }
 
-        const className = `group relative flex shrink-0 items-center justify-center rounded-full bg-[#1a1d15] text-[#c7cbbd] ring-1 ring-white/5 transition-[width,height,color] duration-150 ease-out ${item.hoverColor ?? 'hover:text-white'}`
+        const className = `group relative flex shrink-0 items-center justify-center rounded-full border border-white/10 bg-ground/85 text-[#c7cbbd] transition-[width,height,color,border-color] duration-150 ease-out hover:border-white/25 ${item.hoverColor ?? 'hover:text-white'}`
 
         const renderInner = (node: ReactNode) => (
           <>
             {node}
-            <span className="pointer-events-none absolute -top-8 rounded bg-[#1a1d15] px-2 py-0.5 font-mono text-[10px] whitespace-nowrap text-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+            <span className="pointer-events-none absolute -top-8 rounded-md border border-white/15 bg-ground/90 px-2 py-0.5 font-mono text-[10px] whitespace-nowrap text-ink opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100">
               {item.label}
             </span>
           </>
