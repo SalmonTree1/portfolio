@@ -1,32 +1,45 @@
-# React + TypeScript + Vite
+# Portfolio Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My own personal portfolio built with React, Vite, Tailwind CSS v4, and Cloudflare Workers static assets..
 
-Currently, two official plugins are available:
+## Quick Start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+npm run build
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Project Structure
+
+```text
+salmontree1-portfolio/
+├── README.md
+├── index.html
+├── package.json
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+├── vite.config.ts
+├── wrangler.jsonc
+├── .oxlintrc.json
+└── src/
+    ├── App.css
+    ├── App.tsx
+    ├── index.css
+    ├── main.tsx
+    ├── components/
+    │   ├── Dock.tsx
+    │   └── TypewriterHandle.tsx
+    └── data/
+        └── dossier.ts
+
+```
+
+| Path | Role |
+| --- | --- |
+| `src/data/dossier.ts` | Typed single source of truth for portfolio copy, links, and project entries; verify whether any private or redacted fields exist before publishing |
+| `src/components/Dock.tsx` | Fixed bottom navigation dock and theme switcher with pointer-gated hover magnification and touch/scroll/cancel cleanup |
+| `src/components/TypewriterHandle.tsx` | Isolated handle typing effect with reduced-motion fallback and timer cleanup |
+| `vite.config.ts` | Vite dev/build configuration (confirm exact aliases, defines, and plugins against your local file) |
