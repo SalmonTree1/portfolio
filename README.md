@@ -1,6 +1,23 @@
-# Portfolio Website
+<div align="center">
 
-My own personal portfolio built with React, Vite, Tailwind CSS v4, and Cloudflare Workers static assets..
+  <h1>Portfolio Website</h1>
+
+  <p>
+    <strong>My own personal portfolio built with React, Vite, Tailwind CSS v4, and Cloudflare Workers static assets..</strong>
+  </p>
+
+  <p>
+    <a href="https://github.com/SalmonTree1/portfolio/issues">Issues</a>
+    &middot;
+    <a href="./LICENSE">License</a>
+  </p>
+
+  <p>
+    <a href="./LICENSE">
+      <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License" />
+    </a>
+  </p>
+</div>
 
 ## Quick Start
 
