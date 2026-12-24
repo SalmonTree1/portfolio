@@ -2,7 +2,6 @@ import { useState, type ReactNode } from 'react'
 import { Home, FolderOpen, Notebook, Palette } from 'lucide-react'
 import {
   SiGithub,
-  SiInstagram,
   SiX,
   SiYoutube,
 } from '@icons-pack/react-simple-icons'
@@ -41,14 +40,6 @@ export function Dock({ onToggleTheme }: DockProps) {
       external: true,
       icon: <SiGithub className="h-[46%] w-[46%] fill-current" />,
       hoverColor: 'hover:text-white',
-    },
-    {
-      id: 'instagram',
-      label: 'Instagram',
-      href: DOSSIER.links.instagram,
-      external: true,
-      icon: <SiInstagram className="h-[46%] w-[46%] fill-current" />,
-      hoverColor: 'hover:text-[#E4405F]',
     },
     {
       id: 'x',

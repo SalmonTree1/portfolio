@@ -58,7 +58,6 @@ export const DOSSIER = {
     'I spend my free time drawing and I have started making small videos about picking up new skills, helping people who care about the process somewhere to gather.\n\nI also play tennis and on the court, excuses run out faster than stamina, and you get one split second to read a bounce before the ball leaves you behind.',
   links: {
     github: 'https://github.com/SalmonTree1',
-    instagram: 'https://instagram.com/salmontree11',
     x: 'https://x.com/masuriumm',
     youtube: 'https://youtube.com/@Masurium',
   },
